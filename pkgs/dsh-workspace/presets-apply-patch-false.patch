@@ -1,0 +1,43 @@
+--- a/packages/bundle/web-app/presets/cordis.patch.yml
++++ b/packages/bundle/web-app/presets/cordis.patch.yml
+@@ -29,6 +29,8 @@
+             disabled: !!js process.platform !== 'win32'
+           - id: tool-fs
+             name: '@deepseek-ai/dsh-tool-fs'
++            config:
++              applyPatch: false
+           - id: tool-fs-search
+             name: '@deepseek-ai/dsh-tool-fs-search'
+             config:
+--- a/packages/bundle/web-app/presets/standard.patch.yml
++++ b/packages/bundle/web-app/presets/standard.patch.yml
+@@ -26,6 +26,8 @@
+             disabled: !!js process.platform !== 'win32'
+           - id: tool-fs
+             name: '@deepseek-ai/dsh-tool-fs'
++            config:
++              applyPatch: false
+           - id: tool-fs-search
+             name: '@deepseek-ai/dsh-tool-fs-search'
+             config:
+--- a/packages/bundle/web-app/presets/ptc.patch.yml
++++ b/packages/bundle/web-app/presets/ptc.patch.yml
+@@ -26,6 +26,8 @@
+             disabled: !!js process.platform !== 'win32'
+           - id: tool-fs
+             name: '@deepseek-ai/dsh-tool-fs'
++            config:
++              applyPatch: false
+           - id: tool-fs-search
+             name: '@deepseek-ai/dsh-tool-fs-search'
+             config:
+--- a/packages/bundle/web-app/presets/minimal.patch.yml
++++ b/packages/bundle/web-app/presets/minimal.patch.yml
+@@ -17,6 +17,7 @@
+           - id: tool-fs
+             name: '@deepseek-ai/dsh-tool-fs'
+             config:
++              applyPatch: false
+               read: false
+               readImage: true
+               write: false

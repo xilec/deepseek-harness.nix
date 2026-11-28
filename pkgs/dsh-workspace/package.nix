@@ -46,6 +46,8 @@ buildNpmPackage (finalAttrs: {
     # On Linux, login-shell discovery replaces the wrapper PATH and hides bundled runtimes.
     ./desktop-login-shell-macos-only.patch
     ./desktop-signal-shutdown.patch
+    # Keep the hashline edit flow: alpha.3 enables apply_patch when unset.
+    ./presets-apply-patch-false.patch
   ];
 
   env = {
