@@ -121,6 +121,8 @@ buildNpmPackage (finalAttrs: {
     pnpm exec tsx scripts/stage-dsh-docs.ts
     pnpm config set --location=project inject-workspace-packages true
     yq -i 'del(.scripts.postinstall)' packages/subprocess/subprocess-local/package.json
+    # pnpm 11 validates patchedDependencies against each deployed subset.
+    yq -i '.allowUnusedPatches = true' pnpm-workspace.yaml
   '';
 
   installPhase = ''
