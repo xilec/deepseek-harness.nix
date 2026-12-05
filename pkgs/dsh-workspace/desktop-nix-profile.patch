@@ -37,7 +37,7 @@
 +    if (process.env.DSH_NIX_DESKTOP_PROFILE_MODE === 'managed') {
 +      throw new Error('Edit programs.dsh.profiles in Nix to disable managed plugins')
 +    }
-     return this.withLock(() => sanitizeProfile('dsh', this.paths.profile, WEB_PROFILE.bundles))
+     return this.withLock(() => sanitizeProfile('dsh', this.paths.profile, DESKTOP_BUNDLES))
    }
  
 @@ -81,6 +84,8 @@
