@@ -46,6 +46,8 @@ buildNpmPackage (finalAttrs: {
     # On Linux, login-shell discovery replaces the wrapper PATH and hides bundled runtimes.
     ./desktop-login-shell-macos-only.patch
     ./desktop-signal-shutdown.patch
+    # Keep the hashline edit flow: 0.3.0 enables apply_patch when unset.
+    ./presets-apply-patch-false.patch
   ];
 
   env = {
@@ -120,6 +122,8 @@ buildNpmPackage (finalAttrs: {
   preInstall = ''
     pnpm config set --location=project inject-workspace-packages true
     yq -i 'del(.scripts.postinstall)' packages/subprocess/subprocess-local/package.json
+    # pnpm 11 validates patchedDependencies against each deployed subset.
+    yq -i '.allowUnusedPatches = true' pnpm-workspace.yaml
   '';
 
   installPhase = ''
